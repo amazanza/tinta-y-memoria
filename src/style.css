@@ -1,0 +1,2298 @@
+/* 1. Tipografías locales */
+
+@font-face {
+    font-family: 'Lora';
+    src: url('/fonts/Lora-VariableFont_wght.ttf') format('truetype');
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('/fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* 2. Variables generales */
+
+:root {
+    /* Paleta del modo claro */
+    --color-fondo: #F8F8FF;
+    --color-superficie: #F4F3F6;
+    --color-texto: #302B36;
+    --color-primario: #58466D;
+    --color-iconos: #58466D;
+    --color-secundario: #A99ABF;
+    --color-seleccion: #E2DBED;
+    --color-balda: #B39162;
+    --color-texto-boton: #FFFFFF;
+    --color-destacado: #58466D;
+    --color-auxiliar: #58466D;
+    --color-estrellas: #B39162;
+
+    /* Colores de error y filtros de los iconos */
+    --color-error-texto: #A34B50;
+    --color-error-borde: #A34B50;
+    --color-error-fondo: #F5E2E4;
+    --filtro-icono-secundario: brightness(0) saturate(100%) invert(29%)
+        sepia(15%) saturate(1326%) hue-rotate(222deg)
+        brightness(91%) contrast(89%);
+    --filtro-icono-error: brightness(0) saturate(100%) invert(37%)
+        sepia(25%) saturate(1331%) hue-rotate(309deg)
+        brightness(91%) contrast(91%);
+
+    /* Familias tipográficas */
+    --fuente-titulos: 'Lora', Georgia, serif;
+    --fuente-texto: 'Inter', Arial, sans-serif;
+
+    /* Tamaños tipográficos */
+    --tamano-marca: 28px;
+    --tamano-titulo: 24px;
+    --tamano-seccion: 20px;
+    --tamano-libro: 18px;
+    --tamano-subtitulo: 16px;
+    --tamano-texto: 16px;
+    --tamano-boton: 14px;
+    --tamano-secundario: 14px;
+    --tamano-etiqueta: 12px;
+    --tamano-estadistica: 28px;
+
+    /* Pesos e interlineados */
+    --peso-regular: 400;
+    --peso-medio: 500;
+    --peso-semibold: 600;
+    --interlineado-titulos: 1.3;
+    --interlineado-texto: 1.5;
+
+    /* Dimensiones y separaciones */
+    --ancho-maximo: 1440px;
+    --ancho-formulario: 800px;
+    --margen-lateral: 16px;
+    --espacio-pequeno: 12px;
+    --espacio-general: 16px;
+    --altura-control: 48px;
+    --altura-navegacion: 76px;
+    --radio-boton: 8px;
+    --radio-campo: 8px;
+    --radio-tarjeta: 12px;
+    --radio-etiqueta: 6px;
+    --grosor-progreso: 8px;
+
+    /* Dimensiones de los iconos y los logotipos */
+    --tamano-icono: 24px;
+    --tamano-icono-navegacion: 26px;
+    --tamano-icono-secundario: 20px;
+    --tamano-icono-social: 16px;
+    --ancho-logo: 160px;
+    --ancho-logo-pie: 120px;
+
+    color-scheme: light;
+}
+
+
+/* 3. Paleta del modo oscuro */
+
+:root[data-tema="oscuro"] {
+    --color-fondo: #211D28;
+    --color-superficie: #332C3C;
+    --color-texto: #F5F0E6;
+    --color-primario: #BBA4D5;
+    --color-iconos: #C9B9DE;
+    --color-secundario: #C9B9DE;
+    --color-seleccion: #443650;
+    --color-balda: #80674F;
+    --color-texto-boton: #211D28;
+    --color-destacado: #D4C1EF;
+    --color-auxiliar: #D6CDE2;
+
+    /* Colores de error y filtros de los iconos */
+    --color-error-texto: #F5C4C8;
+    --color-error-borde: #E9A0A5;
+    --color-error-fondo: #482D36;
+    --filtro-icono-secundario: brightness(0) saturate(100%) invert(83%)
+        sepia(15%) saturate(576%) hue-rotate(217deg)
+        brightness(94%) contrast(87%);
+    --filtro-icono-error: brightness(0) saturate(100%) invert(76%)
+        sepia(17%) saturate(998%) hue-rotate(304deg)
+        brightness(97%) contrast(86%);
+
+    color-scheme: dark;
+}
+
+
+/* 4. Estilos generales del documento */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--fuente-texto);
+    font-size: var(--tamano-texto);
+    font-weight: var(--peso-regular);
+    line-height: var(--interlineado-texto);
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: var(--ancho-maximo);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 0 var(--margen-lateral);
+    padding-bottom: calc(var(--altura-navegacion) + var(--espacio-general));
+}
+
+#contenido {
+    flex: 1;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* 5. Estilos tipográficos generales */
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: var(--fuente-titulos);
+    line-height: var(--interlineado-titulos);
+}
+
+h1 {
+    font-size: var(--tamano-titulo);
+    font-weight: var(--peso-semibold);
+}
+
+h2 {
+    font-size: var(--tamano-seccion);
+    font-weight: var(--peso-semibold);
+}
+
+h3 {
+    font-size: var(--tamano-libro);
+    font-weight: var(--peso-medio);
+}
+
+p {
+    margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* 6. Cabecera */
+
+#cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-general);
+    padding: var(--espacio-pequeno) 0;
+    margin-bottom: var(--espacio-pequeno);
+}
+
+#cabecera picture {
+    display: block;
+    max-width: 100%;
+}
+
+#inicio {
+    padding: 0;
+    border: none;
+    background-color: transparent;
+}
+
+#inicio #logo {
+    display: block;
+    width: var(--ancho-logo);
+    height: auto;
+    filter: none;
+}
+
+
+/* 7. Botones */
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--altura-control);
+    min-width: var(--altura-control);
+    padding: 10px 16px;
+    border: 1px solid var(--color-primario);
+    border-radius: var(--radio-boton);
+    background-color: var(--color-primario);
+    color: var(--color-texto-boton);
+    font-size: var(--tamano-boton);
+    font-weight: var(--peso-semibold);
+    cursor: pointer;
+}
+
+button img {
+    width: var(--tamano-icono-secundario);
+    height: var(--tamano-icono-secundario);
+    flex-shrink: 0;
+    filter: brightness(0) invert(1);
+}
+
+:root[data-tema="oscuro"] button img {
+    filter: brightness(0);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--color-iconos);
+    outline-offset: 3px;
+}
+
+
+/* Botones secundarios con borde. */
+#cancelar-formulario,
+#cancelar-eliminar-libro,
+#descartar-cambios,
+#fotografiar-portada,
+.modal-consulta .boton-secundario-consulta {
+    border: 1px solid var(--color-primario);
+    background-color: transparent;
+    color: var(--color-iconos);
+}
+
+/* Botones de regreso y cierre. */
+#cerrar-generos-icono,
+#volver-formulario,
+#volver-ficha,
+#cerrar-eliminar-icono,
+#cerrar-cambios-icono {
+    padding: 8px;
+    border: none;
+    background-color: transparent;
+    color: var(--color-iconos);
+}
+
+/* 8. Mi biblioteca */
+
+.encabezado-pantalla {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--espacio-pequeno);
+    margin-bottom: var(--espacio-general);
+}
+
+.herramientas-biblioteca {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-pequeno);
+    margin-bottom: var(--espacio-general);
+}
+
+
+/* Buscador */
+
+.buscador {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: var(--altura-control);
+    padding: 0 12px;
+    border: 1px solid var(--color-secundario);
+    border-radius: var(--radio-campo);
+    background-color: var(--color-superficie);
+    color: var(--color-iconos);
+}
+
+.buscador img {
+    width: var(--tamano-icono);
+    height: var(--tamano-icono);
+    flex-shrink: 0;
+}
+
+.buscador input {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    color: var(--color-texto);
+    font-size: var(--tamano-texto);
+}
+
+.buscador input::placeholder {
+    color: var(--color-auxiliar);
+}
+
+/* Utilizamos un único botón de limpieza también en Android. */
+.buscador input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+
+#limpiar-busqueda {
+    flex-shrink: 0;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+}
+
+#limpiar-busqueda img {
+    width: var(--tamano-icono-secundario);
+    height: var(--tamano-icono-secundario);
+}
+
+#busqueda-sin-resultados {
+    padding: 48px var(--espacio-general);
+    text-align: center;
+    color: var(--color-auxiliar);
+}
+
+#busqueda-sin-resultados p {
+    margin-top: var(--espacio-pequeno);
+}
+
+
+/* Controles de filtrado y ordenación */
+
+#filtrar-libros,
+#ordenar-libros {
+    flex: 1;
+    background-color: var(--color-superficie);
+    color: var(--color-iconos);
+}
+
+
+/* Biblioteca vacía */
+
+#biblioteca-vacia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espacio-general);
+    padding: 48px var(--espacio-general);
+    text-align: center;
+}
+
+#biblioteca-vacia > img {
+    width: 48px;
+    height: 48px;
+}
+
+#biblioteca-vacia h2 {
+    color: var(--color-auxiliar);
+}
+
+
+/* Paginación de la estantería */
+
+#paginacion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espacio-general);
+    margin-top: var(--espacio-general);
+}
+
+#paginacion button {
+    background-color: var(--color-superficie);
+    color: var(--color-iconos);
+}
+
+#indicador-pagina {
+    font-size: var(--tamano-secundario);
+    font-weight: var(--peso-medio);
+}
+
+
+/* 9. Navegación principal */
+
+#navegacion {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: var(--ancho-maximo);
+    height: var(--altura-navegacion);
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 6px 8px;
+    background-color: var(--color-fondo);
+    border-top: 1px solid var(--color-secundario);
+    z-index: 10;
+}
+
+.boton-navegacion {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 6px 2px;
+    border: none;
+    border-radius: var(--radio-boton);
+    background-color: transparent;
+    color: var(--color-iconos);
+    font-size: var(--tamano-etiqueta);
+    font-weight: var(--peso-medio);
+    line-height: var(--interlineado-titulos);
+    text-align: center;
+}
+
+.boton-navegacion img {
+    width: var(--tamano-icono-navegacion);
+    height: var(--tamano-icono-navegacion);
+}
+
+.boton-navegacion.activo {
+    background-color: var(--color-seleccion);
+}
+
+
+/* 10. Pie de página */
+
+#pie {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: var(--espacio-general);
+    padding: 8px 12px;
+    background-color: var(--color-superficie);
+    color: var(--color-auxiliar);
+    font-size: var(--tamano-etiqueta);
+    text-align: center;
+}
+
+.fila-pie {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espacio-pequeno);
+    width: 100%;
+}
+
+/* En dispositivos móviles solo mostramos las redes sociales */
+
+#logo-pie,
+#navegacion-pie,
+#derechos-autor {
+    display: none;
+}
+
+#redes-sociales {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+#redes-sociales img {
+    width: var(--tamano-icono-social);
+    height: var(--tamano-icono-social);
+}
+
+
+/* 11. Configuración */
+
+.tarjeta-configuracion {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-general);
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: var(--espacio-general);
+    border-radius: var(--radio-tarjeta);
+    background-color: var(--color-superficie);
+}
+
+.titulo-configuracion {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-pequeno);
+}
+
+.titulo-configuracion img {
+    width: var(--tamano-icono);
+    height: var(--tamano-icono);
+}
+
+.tarjeta-configuracion p {
+    font-size: var(--tamano-texto);
+}
+
+
+/* Selector de apariencia */
+
+.opciones-tema {
+    display: flex;
+    gap: var(--espacio-pequeno);
+}
+
+.boton-tema {
+    position: relative;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    min-height: 100px;
+    padding: 12px 8px 30px;
+    border: 1px solid var(--color-secundario);
+    background-color: transparent;
+    color: var(--color-texto);
+    font-size: var(--tamano-boton);
+    font-weight: var(--peso-medio);
+}
+
+.boton-tema img {
+    width: var(--tamano-icono);
+    height: var(--tamano-icono);
+}
+
+.boton-tema.activo {
+    border-color: var(--color-iconos);
+    background-color: var(--color-seleccion);
+}
+
+.boton-tema .indicador-tema {
+    position: absolute;
+    bottom: 6px;
+    width: var(--tamano-icono-secundario);
+    height: var(--tamano-icono-secundario);
+}
+
+
+/* 12. Color de los iconos secundarios */
+
+.buscador img,
+#filtrar-libros img,
+#ordenar-libros img,
+#biblioteca-vacia > img,
+#paginacion button img,
+.boton-navegacion img,
+#redes-sociales img,
+.titulo-configuracion img,
+.boton-tema img {
+    filter: var(--filtro-icono-secundario);
+}
+
+:root[data-tema="oscuro"] .buscador img,
+:root[data-tema="oscuro"] #filtrar-libros img,
+:root[data-tema="oscuro"] #ordenar-libros img,
+:root[data-tema="oscuro"] #biblioteca-vacia > img,
+:root[data-tema="oscuro"] #paginacion button img,
+:root[data-tema="oscuro"] .boton-navegacion img,
+:root[data-tema="oscuro"] #redes-sociales img,
+:root[data-tema="oscuro"] .titulo-configuracion img,
+:root[data-tema="oscuro"] .boton-tema img {
+    filter: var(--filtro-icono-secundario);
+}
+
+
+/* 13. Adaptación a diferentes tamaños de pantalla */
+
+@media (min-width: 600px) {
+    :root {
+        --margen-lateral: 24px;
+        --ancho-logo: 180px;
+    }
+
+    .buscador {
+        flex: 1;
+        width: auto;
+    }
+
+    #filtrar-libros,
+    #ordenar-libros {
+        flex: none;
+    }
+}
+
+
+/* Adaptación de la navegación y el pie de página a escritorio */
+
+@media (min-width: 1024px) {
+    :root {
+        --margen-lateral: 32px;
+        --ancho-logo: 280px;
+    }
+
+    #app {
+        padding-bottom: 0;
+    }
+
+    #navegacion {
+        position: static;
+        transform: none;
+        width: auto;
+        height: auto;
+        gap: 8px;
+        padding: 0;
+        border: none;
+    }
+
+    .boton-navegacion {
+        flex: none;
+        flex-direction: row;
+        padding: 10px 12px;
+        font-size: var(--tamano-boton);
+    }
+
+    .boton-navegacion img {
+        display: none;
+    }
+
+    #pie {
+        padding: 12px var(--espacio-general);
+    }
+
+    .fila-pie {
+        justify-content: space-between;
+    }
+
+    #logo-pie {
+        display: block;
+        width: var(--ancho-logo-pie);
+        height: auto;
+    }
+
+    #navegacion-pie {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    #navegacion-pie button {
+        padding: 0 8px;
+        border: none;
+        background-color: transparent;
+        color: var(--color-iconos);
+        font-size: var(--tamano-etiqueta);
+        font-weight: var(--peso-regular);
+    }
+
+    #navegacion-pie button:hover {
+        text-decoration: underline;
+    }
+
+    #derechos-autor {
+        display: block;
+        font-size: var(--tamano-etiqueta);
+        font-weight: var(--peso-regular);
+    }
+}
+
+
+/* 14. Leyendas de la estantería */
+
+.referencias-biblioteca {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: var(--espacio-pequeno);
+}
+
+#leyenda-estados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-size: var(--tamano-etiqueta);
+}
+
+.elemento-leyenda {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.muestra-color {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 12px;
+    height: 10px;
+    border: 1px solid var(--color-auxiliar);
+    border-radius: 1px;
+}
+
+#abrir-generos {
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    color: var(--color-iconos);
+    text-decoration: underline;
+    margin-left: auto;
+}
+
+#abrir-generos img,
+#cerrar-generos-icono img {
+    filter: var(--filtro-icono-secundario);
+}
+
+:root[data-tema="oscuro"] #abrir-generos img,
+:root[data-tema="oscuro"] #cerrar-generos-icono img {
+    filter: var(--filtro-icono-secundario);
+}
+
+
+/* Propiedades comunes de las ventanas modales y ventana de géneros literarios */
+
+#modal-generos,
+#modal-eliminar-libro,
+#modal-cambios-sin-guardar,
+#modal-seguimiento,
+.modal-consulta {
+    width: calc(100% - 32px);
+    max-height: 85vh;
+    padding: var(--espacio-general);
+    border: 1px solid var(--color-secundario);
+    border-radius: var(--radio-tarjeta);
+    color: var(--color-texto);
+}
+
+#modal-generos,
+.modal-consulta {
+    overflow-y: auto;
+}
+
+#modal-generos {
+    max-width: 640px;
+    background-color: var(--color-superficie);
+}
+
+/* Atenuamos el contenido situado detrás de las ventanas. */
+#modal-generos::backdrop,
+#modal-eliminar-libro::backdrop,
+#modal-cambios-sin-guardar::backdrop,
+.modal-consulta::backdrop {
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+.encabezado-modal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-pequeno);
+    margin-bottom: var(--espacio-pequeno);
+}
+
+
+
+#modal-generos p {
+    font-size: var(--tamano-secundario);
+}
+
+#lista-generos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espacio-pequeno);
+    margin: var(--espacio-general) 0;
+    font-size: var(--tamano-secundario);
+}
+
+#lista-generos .muestra-color {
+    width: 14px;
+    height: 24px;
+    border-radius: 3px;
+}
+
+#cerrar-generos {
+    width: 100%;
+}
+
+@media (max-width: 359px) {
+    #lista-generos {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* 15. Formulario de creación y edición de libros */
+
+/* Limitamos la anchura del formulario en pantallas grandes. */
+
+#formulario-libro {
+    width: 100%;
+    max-width: var(--ancho-formulario);
+    margin: 0 auto;
+}
+
+#formulario-libro .encabezado-pantalla {
+    justify-content: flex-start;
+}
+
+
+
+#datos-libro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-general);
+    width: 100%;
+}
+
+
+/* Presentación del libro y portada genérica */
+
+.presentacion-libro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espacio-pequeno);
+    margin-bottom: var(--espacio-pequeno);
+}
+
+.portada-generica {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 120px;
+    height: 170px;
+    padding: 12px;
+    border: 1px solid var(--color-secundario);
+    border-radius: var(--radio-campo);
+    background-color: var(--color-seleccion);
+    color: var(--color-iconos);
+    text-align: center;
+}
+
+.portada-generica img {
+    width: 40px;
+    height: 40px;
+}
+
+.portada-generica span {
+    font-size: var(--tamano-etiqueta);
+}
+
+
+/* Selector de favorito */
+
+#favorito-formulario {
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--color-iconos);
+    font-weight: var(--peso-medio);
+}
+
+#favorito-formulario[aria-pressed="true"] {
+    border-color: var(--color-iconos);
+    background-color: var(--color-seleccion);
+}
+
+
+/* Distribución y apariencia de los campos */
+
+.campos-libro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espacio-general);
+}
+
+.campo-libro {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.campo-libro label,
+.campo-libro legend {
+    font-size: var(--tamano-secundario);
+    font-weight: var(--peso-medio);
+}
+
+.campo-libro input:not([type="checkbox"]),
+.campo-libro select,
+.campo-libro textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--altura-control);
+    padding: 10px 12px;
+    border: 1px solid var(--color-secundario);
+    border-radius: var(--radio-campo);
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+    font-size: var(--tamano-texto);
+}
+
+.campo-libro textarea {
+    min-height: 120px;
+    line-height: var(--interlineado-texto);
+    resize: vertical;
+}
+
+.campo-libro select {
+    cursor: pointer;
+}
+
+.campo-libro select:focus-visible,
+.campo-libro textarea:focus-visible,
+#selector-generos-adicionales summary:focus-visible {
+    outline: 2px solid var(--color-iconos);
+    outline-offset: 3px;
+}
+
+
+/* Selector desplegable de géneros adicionales */
+
+#campo-generos-adicionales {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+#campo-generos-adicionales legend {
+    padding: 0;
+    margin-bottom: 6px;
+}
+
+#selector-generos-adicionales {
+    width: 100%;
+    border: 1px solid var(--color-secundario);
+    border-radius: var(--radio-campo);
+    background-color: var(--color-superficie);
+}
+
+#selector-generos-adicionales summary {
+    min-height: var(--altura-control);
+    padding: 12px;
+    border-radius: var(--radio-campo);
+    color: var(--color-texto);
+    font-size: var(--tamano-texto);
+    cursor: pointer;
+}
+
+#selector-generos-adicionales[open] summary {
+    border-bottom: 1px solid var(--color-secundario);
+    border-radius: var(--radio-campo) var(--radio-campo) 0 0;
+}
+
+#libro-generos-adicionales {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px var(--espacio-pequeno);
+    max-height: 280px;
+    padding: var(--espacio-pequeno);
+    overflow-y: auto;
+}
+
+#libro-generos-adicionales label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--altura-control);
+    padding: 4px 0;
+    font-weight: var(--peso-regular);
+    cursor: pointer;
+}
+
+#libro-generos-adicionales input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--color-primario);
+    cursor: pointer;
+}
+
+#libro-generos-adicionales input:disabled {
+    cursor: default;
+}
+
+
+/* Información sobre los campos obligatorios y errores */
+
+.aviso-obligatorios {
+    color: var(--color-auxiliar);
+    font-size: var(--tamano-etiqueta);
+}
+
+#error-formulario,
+#error-eliminar-libro {
+    padding: var(--espacio-pequeno);
+    border: 1px solid var(--color-error-borde);
+    border-radius: var(--radio-campo);
+    background-color: var(--color-error-fondo);
+    color: var(--color-error-texto);
+    font-size: var(--tamano-secundario);
+}
+
+:root[data-tema="oscuro"] #error-formulario,
+:root[data-tema="oscuro"] #error-eliminar-libro {
+    border-color: var(--color-error-borde);
+    background-color: var(--color-error-fondo);
+    color: var(--color-error-texto);
+}
+
+.campo-libro input[aria-invalid="true"],
+.campo-libro select[aria-invalid="true"],
+.campo-libro textarea[aria-invalid="true"] {
+    border-color: var(--color-error-borde);
+}
+
+:root[data-tema="oscuro"] .campo-libro input[aria-invalid="true"],
+:root[data-tema="oscuro"] .campo-libro select[aria-invalid="true"],
+:root[data-tema="oscuro"] .campo-libro textarea[aria-invalid="true"] {
+    border-color: var(--color-error-borde);
+}
+
+
+/* Botones de cancelación y guardado */
+
+.acciones-formulario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-pequeno);
+    margin-top: var(--espacio-pequeno);
+    margin-bottom: var(--espacio-general);
+}
+
+.acciones-formulario button {
+    flex: 1;
+}
+
+
+
+/* Aplicamos el color de los iconos secundarios del tema. */
+
+#volver-formulario img,
+#favorito-formulario img,
+.portada-generica img {
+    filter: var(--filtro-icono-secundario);
+}
+
+:root[data-tema="oscuro"] #volver-formulario img,
+:root[data-tema="oscuro"] #favorito-formulario img,
+:root[data-tema="oscuro"] .portada-generica img {
+    filter: var(--filtro-icono-secundario);
+}
+
+
+/* Adaptación del formulario a tabletas y escritorio */
+
+@media (min-width: 600px) {
+
+    .campos-libro {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #libro-generos-adicionales {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .acciones-formulario {
+        justify-content: flex-end;
+    }
+
+    .acciones-formulario button {
+        flex: none;
+        min-width: 160px;
+    }
+
+}
+
+
+/* 16. Ficha individual del libro */
+
+/* Conservamos la misma anchura máxima que en el formulario. */
+
+#ficha-libro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-general);
+    width: 100%;
+    max-width: var(--ancho-formulario);
+    margin: 0 auto;
+}
+
+#ficha-libro .encabezado-pantalla {
+    justify-content: flex-start;
+    margin-bottom: 0;
+}
+
+
+
+/* Presentación e identificación del libro */
+
+.presentacion-ficha {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--espacio-general);
+    margin-bottom: var(--espacio-pequeno);
+}
+
+.identificacion-ficha {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+}
+
+#ficha-titulo {
+    font-size: var(--tamano-titulo);
+    overflow-wrap: anywhere;
+}
+
+#ficha-autor {
+    font-size: var(--tamano-texto);
+    overflow-wrap: anywhere;
+}
+
+#ficha-resumen-bibliografico {
+    color: var(--color-auxiliar);
+    font-size: var(--tamano-secundario);
+}
+
+
+/* La portada utiliza el color del género principal.
+   JavaScript asignará los colores de fondo, texto e icono. */
+
+#ficha-portada {
+    flex-shrink: 0;
+    justify-content: space-between;
+    width: 116px;
+    height: 172px;
+    padding: 10px;
+    overflow: hidden;
+    background-color: var(--color-portada, var(--color-seleccion));
+    color: var(--color-texto-portada, var(--color-texto));
+}
+
+#ficha-portada-titulo {
+    font-family: var(--fuente-titulos);
+    font-size: var(--tamano-etiqueta);
+    font-weight: var(--peso-semibold);
+    line-height: var(--interlineado-titulos);
+    max-height: 63px;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+#ficha-portada-autor {
+    font-size: var(--tamano-etiqueta);
+    line-height: var(--interlineado-titulos);
+    max-height: 32px;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+#ficha-portada img {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    filter: var(--filtro-icono-portada, brightness(0));
+}
+
+
+/* Valoración personal y favorito */
+
+.valoracion-favorito {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-pequeno);
+}
+
+#ficha-valoracion,
+#valoracion-resena {
+    display: flex;
+    gap: 3px;
+}
+
+#ficha-valoracion {
+    align-items: center;
+}
+
+#ficha-valoracion img,
+#valoracion-resena img {
+    width: 18px;
+    height: 18px;
+    filter: brightness(0) saturate(100%) invert(70%)
+        sepia(9%) saturate(853%) hue-rotate(221deg)
+        brightness(91%) contrast(88%);
+}
+
+/* Identificamos las estrellas correspondientes a la valoración. */
+
+#ficha-valoracion img.activa,
+#valoracion-resena img.activa {
+    filter: brightness(0) saturate(100%) invert(63%)
+        sepia(25%) saturate(735%) hue-rotate(356deg)
+        brightness(92%) contrast(87%);
+}
+
+#ficha-favorito {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#ficha-favorito img {
+    width: var(--tamano-icono-secundario);
+    height: var(--tamano-icono-secundario);
+}
+
+
+/* Estado de lectura */
+
+.etiqueta-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border: 1px solid transparent;
+    border-radius: var(--radio-etiqueta);
+    font-size: var(--tamano-etiqueta);
+    font-weight: var(--peso-medio);
+}
+
+.etiqueta-estado img {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+
+/* Colores compartidos por las etiquetas de estado y las estadísticas en modo claro. */
+
+#ficha-estado[data-estado="Pendiente"],
+.tarjeta-estadistica[data-estado="Pendiente"] .cifra-estadistica {
+    color: #475569;
+}
+
+#ficha-estado[data-estado="Pendiente"] {
+    background-color: #E5EAF0;
+}
+
+#ficha-estado[data-estado="Leyendo"],
+.tarjeta-estadistica[data-estado="Leyendo"] .cifra-estadistica {
+    color: #946B20;
+}
+
+#ficha-estado[data-estado="Leyendo"] {
+    background-color: #F5EBD4;
+}
+
+#ficha-estado[data-estado="Terminado"],
+.tarjeta-estadistica[data-estado="Terminado"] .cifra-estadistica {
+    color: #387354;
+}
+
+#ficha-estado[data-estado="Terminado"] {
+    background-color: #E0EFE5;
+}
+
+#ficha-estado[data-estado="Abandonado"],
+.tarjeta-estadistica[data-estado="Abandonado"] .cifra-estadistica {
+    color: #A34B50;
+}
+
+#ficha-estado[data-estado="Abandonado"] {
+    background-color: #F5E2E4;
+}
+
+
+/* Adaptamos las etiquetas al modo oscuro. */
+
+:root[data-tema="oscuro"] #ficha-estado[data-estado="Pendiente"],
+:root[data-tema="oscuro"] .tarjeta-estadistica[data-estado="Pendiente"] .cifra-estadistica {
+    color: #CBD5E1;
+}
+
+:root[data-tema="oscuro"] #ficha-estado[data-estado="Pendiente"] {
+    background-color: #394251;
+}
+
+:root[data-tema="oscuro"] #ficha-estado[data-estado="Leyendo"],
+:root[data-tema="oscuro"] .tarjeta-estadistica[data-estado="Leyendo"] .cifra-estadistica {
+    color: #E6CB8E;
+}
+
+:root[data-tema="oscuro"] #ficha-estado[data-estado="Leyendo"] {
+    background-color: #493C29;
+}
+
+:root[data-tema="oscuro"] #ficha-estado[data-estado="Terminado"],
+:root[data-tema="oscuro"] .tarjeta-estadistica[data-estado="Terminado"] .cifra-estadistica {
+    color: #A5D4B5;
+}
+
+:root[data-tema="oscuro"] #ficha-estado[data-estado="Terminado"] {
+    background-color: #294436;
+}
+
+:root[data-tema="oscuro"] #ficha-estado[data-estado="Abandonado"],
+:root[data-tema="oscuro"] .tarjeta-estadistica[data-estado="Abandonado"] .cifra-estadistica {
+    color: #F5C4C8;
+}
+
+:root[data-tema="oscuro"] #ficha-estado[data-estado="Abandonado"] {
+    background-color: #482D36;
+}
+
+#ficha-estado-icono {
+    filter: brightness(0);
+}
+
+:root[data-tema="oscuro"] #ficha-estado-icono {
+    filter: brightness(0) invert(1);
+}
+
+
+/* Tarjetas de información bibliográfica y lectura */
+
+.tarjeta-ficha {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-pequeno);
+    padding: var(--espacio-general);
+    border-radius: var(--radio-tarjeta);
+    background-color: var(--color-superficie);
+}
+
+.datos-ficha {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-pequeno);
+    margin: 0;
+}
+
+.dato-ficha {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--espacio-pequeno);
+    font-size: var(--tamano-secundario);
+}
+
+.dato-ficha dt {
+    flex: 1;
+    min-width: 0;
+    color: var(--color-auxiliar);
+    font-weight: var(--peso-medio);
+}
+
+.dato-ficha dd {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+
+/* Sinopsis */
+
+.seccion-sinopsis {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-pequeno);
+}
+
+#ficha-sinopsis {
+    font-size: var(--tamano-texto);
+    line-height: var(--interlineado-texto);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* Progreso de lectura */
+
+.encabezado-progreso {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-pequeno);
+    font-size: var(--tamano-secundario);
+}
+
+#ficha-porcentaje {
+    font-weight: var(--peso-semibold);
+}
+
+#ficha-progreso {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: var(--grosor-progreso);
+    border: none;
+    border-radius: var(--radio-etiqueta);
+    background-color: var(--color-seleccion);
+    overflow: hidden;
+}
+
+#ficha-progreso::-webkit-progress-bar {
+    border-radius: var(--radio-etiqueta);
+    background-color: var(--color-seleccion);
+}
+
+#ficha-progreso::-webkit-progress-value {
+    border-radius: var(--radio-etiqueta);
+    background-color: var(--color-progreso, var(--color-primario));
+}
+
+#ficha-progreso::-moz-progress-bar {
+    border-radius: var(--radio-etiqueta);
+    background-color: var(--color-progreso, var(--color-primario));
+}
+
+#ficha-paginas-leidas {
+    color: var(--color-auxiliar);
+    font-size: var(--tamano-secundario);
+}
+
+
+/* Acciones relacionadas con el diario de lectura */
+
+.acciones-lectura {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-pequeno);
+}
+
+#seguimiento-libro {
+    width: 100%;
+}
+
+.acciones-diario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-pequeno);
+}
+
+.acciones-diario button {
+    flex: 1;
+    background-color: transparent;
+    color: var(--color-iconos);
+}
+
+
+/* Acciones de edición y eliminación */
+
+.acciones-ficha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-pequeno);
+    padding-top: var(--espacio-general);
+    margin-bottom: var(--espacio-general);
+    border-top: 1px solid var(--color-secundario);
+}
+
+.acciones-ficha button {
+    flex: 1;
+}
+
+#editar-libro {
+    background-color: transparent;
+    color: var(--color-iconos);
+}
+
+#eliminar-libro {
+    border-color: var(--color-error-borde);
+    background-color: transparent;
+    color: var(--color-error-borde);
+}
+
+:root[data-tema="oscuro"] #eliminar-libro {
+    border-color: var(--color-error-borde);
+    color: var(--color-error-borde);
+}
+
+
+/* Colores de los iconos secundarios de la ficha */
+
+#volver-ficha img,
+#ficha-favorito img,
+.acciones-diario button img,
+#editar-libro img {
+    filter: var(--filtro-icono-secundario);
+}
+
+:root[data-tema="oscuro"] #volver-ficha img,
+:root[data-tema="oscuro"] #ficha-favorito img,
+:root[data-tema="oscuro"] .acciones-diario button img,
+:root[data-tema="oscuro"] #editar-libro img {
+    filter: var(--filtro-icono-secundario);
+}
+
+#eliminar-libro img {
+    filter: var(--filtro-icono-error);
+}
+
+:root[data-tema="oscuro"] #eliminar-libro img {
+    filter: var(--filtro-icono-error);
+}
+
+
+/* Adaptación a pantallas móviles pequeñas */
+
+@media (max-width: 359px) {
+
+    .presentacion-ficha {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .identificacion-ficha {
+        width: 100%;
+        align-items: center;
+        text-align: center;
+    }
+
+    .dato-ficha {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .dato-ficha dd {
+        text-align: left;
+    }
+
+}
+
+
+/* Adaptación de la ficha a tabletas y escritorio */
+
+@media (min-width: 600px) {
+
+    .presentacion-ficha {
+        gap: 24px;
+    }
+
+    #ficha-portada {
+        width: 150px;
+        height: 220px;
+        padding: var(--espacio-pequeno);
+    }
+
+    #ficha-portada-titulo {
+        font-size: var(--tamano-subtitulo);
+        max-height: 84px;
+    }
+
+    #ficha-portada-autor {
+        font-size: var(--tamano-secundario);
+        max-height: 38px;
+    }
+
+    #ficha-portada img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .identificacion-ficha {
+        gap: var(--espacio-pequeno);
+    }
+
+    .acciones-ficha {
+        justify-content: flex-end;
+    }
+
+    .acciones-ficha button {
+        flex: none;
+        min-width: 160px;
+    }
+
+}
+
+
+/* 17. Ventana de confirmación de eliminación */
+
+/* Centramos la ventana y limitamos sus dimensiones. */
+
+#modal-eliminar-libro,
+#modal-cambios-sin-guardar {
+    max-width: 480px;
+    margin: auto;
+    background-color: var(--color-fondo);
+    overflow-y: auto;
+}
+
+:root[data-tema="oscuro"] #modal-eliminar-libro,
+:root[data-tema="oscuro"] #modal-cambios-sin-guardar {
+    background-color: var(--color-superficie);
+}
+
+
+/* Encabezado e icono de advertencia */
+
+.titulo-modal-eliminar,
+.titulo-modal-cambios {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-pequeno);
+    min-width: 0;
+}
+
+.titulo-modal-eliminar img,
+.titulo-modal-cambios img {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+}
+
+.titulo-modal-eliminar img {
+    filter: var(--filtro-icono-error);
+}
+
+:root[data-tema="oscuro"] .titulo-modal-eliminar img {
+    filter: var(--filtro-icono-error);
+}
+
+#cerrar-eliminar-icono,
+#cerrar-cambios-icono {
+    flex-shrink: 0;
+}
+
+#cerrar-eliminar-icono img,
+#cerrar-cambios-icono img {
+    filter: var(--filtro-icono-secundario);
+}
+
+:root[data-tema="oscuro"] #cerrar-eliminar-icono img,
+:root[data-tema="oscuro"] #cerrar-cambios-icono img {
+    filter: var(--filtro-icono-secundario);
+}
+
+
+/* Información sobre el libro y las consecuencias de eliminarlo */
+
+#modal-eliminar-libro p {
+    margin-bottom: var(--espacio-pequeno);
+}
+
+#descripcion-eliminar-libro {
+    font-size: var(--tamano-texto);
+    overflow-wrap: anywhere;
+}
+
+#nombre-libro-eliminar {
+    font-weight: var(--peso-semibold);
+}
+
+#consecuencias-eliminar-libro {
+    font-size: var(--tamano-secundario);
+}
+
+#aviso-eliminar-libro {
+    color: var(--color-error-borde);
+    font-size: var(--tamano-secundario);
+    font-weight: var(--peso-semibold);
+}
+
+:root[data-tema="oscuro"] #aviso-eliminar-libro {
+    color: var(--color-error-borde);
+}
+
+
+/* Mensaje de error si no se puede completar la eliminación */
+
+
+
+/* Botones de cancelación y confirmación */
+
+.acciones-modal-eliminar,
+.acciones-modal-cambios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-pequeno);
+    margin-top: var(--espacio-general);
+}
+
+.acciones-modal-eliminar button,
+.acciones-modal-cambios button {
+    flex: 1;
+}
+
+
+
+#confirmar-eliminar-libro {
+    border-color: #A34B50;
+    background-color: #A34B50;
+    color: #FFFFFF;
+}
+
+/* Conservamos el icono blanco en ambos temas. */
+
+#confirmar-eliminar-libro img,
+:root[data-tema="oscuro"] #confirmar-eliminar-libro img {
+    filter: brightness(0) invert(1);
+}
+
+
+/* Aspecto de los controles durante la eliminación */
+
+#modal-eliminar-libro button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+
+/* Adaptación a pantallas móviles pequeñas */
+
+@media (max-width: 359px) {
+
+    .acciones-modal-eliminar {
+        flex-direction: column;
+    }
+
+    .acciones-modal-eliminar button {
+        width: 100%;
+    }
+
+}
+
+
+/* Ampliamos el espacio interior en pantallas grandes. */
+
+@media (min-width: 600px) {
+
+    #modal-eliminar-libro {
+        padding: 24px;
+    }
+
+}
+
+/* 18. Ventana de confirmación de cambios sin guardar */
+
+
+
+/* Encabezado e icono de advertencia */
+
+
+.titulo-modal-cambios img {
+    filter: brightness(0) saturate(100%) invert(43%)
+        sepia(65%) saturate(698%) hue-rotate(2deg)
+        brightness(94%) contrast(88%);
+}
+
+:root[data-tema="oscuro"] .titulo-modal-cambios img {
+    filter: brightness(0) saturate(100%) invert(86%)
+        sepia(24%) saturate(665%) hue-rotate(350deg)
+        brightness(96%) contrast(89%);
+}
+
+
+
+/* Textos de confirmación */
+
+#modal-cambios-sin-guardar p {
+    margin-bottom: var(--espacio-pequeno);
+}
+
+#descripcion-cambios-sin-guardar {
+    font-size: var(--tamano-texto);
+}
+
+#aviso-cambios-sin-guardar {
+    font-size: var(--tamano-secundario);
+}
+
+#pregunta-cambios-sin-guardar {
+    font-weight: var(--peso-semibold);
+}
+
+
+/* Damos prioridad a la opción que conserva los datos. */
+
+
+.acciones-modal-cambios button {
+    white-space: normal;
+}
+
+
+#seguir-editando {
+    background-color: var(--color-primario);
+    color: var(--color-texto-boton);
+}
+
+
+/* Adaptación a diferentes tamaños de pantalla */
+
+@media (max-width: 359px) {
+
+    .acciones-modal-cambios {
+        flex-direction: column;
+    }
+
+    .acciones-modal-cambios button {
+        width: 100%;
+    }
+
+}
+
+@media (min-width: 600px) {
+
+    #modal-cambios-sin-guardar {
+        padding: 24px;
+    }
+
+}
+
+
+/* 19. Notificaciones de éxito y error */
+
+/* Situamos el aviso sobre la navegación inferior en móviles. */
+#notificacion {
+    position: fixed;
+    right: var(--margen-lateral);
+    bottom: calc(var(--altura-navegacion) + var(--espacio-general));
+    width: calc(100% - var(--margen-lateral) - var(--margen-lateral));
+    max-width: 400px;
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-pequeno);
+    padding: var(--espacio-pequeno);
+    border: 1px solid;
+    border-radius: var(--radio-boton);
+    font-size: var(--tamano-secundario);
+    font-weight: var(--peso-medio);
+    z-index: 20;
+}
+
+/* Colores de los avisos según el resultado y el tema. */
+#notificacion[data-tipo="exito"] {
+    background-color: #E0EFE5;
+    border-color: #387354;
+    color: #387354;
+}
+
+#notificacion[data-tipo="error"] {
+    background-color: var(--color-error-fondo);
+    border-color: var(--color-error-borde);
+    color: var(--color-error-texto);
+}
+
+:root[data-tema="oscuro"] #notificacion[data-tipo="exito"] {
+    background-color: #294436;
+    border-color: #A5D4B5;
+    color: #A5D4B5;
+}
+
+:root[data-tema="oscuro"] #notificacion[data-tipo="error"] {
+    background-color: var(--color-error-fondo);
+    border-color: var(--color-error-borde);
+    color: var(--color-error-texto);
+}
+
+#icono-notificacion {
+    flex-shrink: 0;
+    width: var(--tamano-icono);
+    height: var(--tamano-icono);
+}
+
+#mensaje-notificacion {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#cerrar-notificacion {
+    flex-shrink: 0;
+    padding: 8px;
+    border: none;
+    background-color: transparent;
+    color: inherit;
+}
+
+/* Aplicamos a los iconos los colores de cada aviso. */
+#notificacion[data-tipo="exito"] #icono-notificacion,
+#notificacion[data-tipo="exito"] #cerrar-notificacion img {
+    filter: brightness(0) saturate(100%) invert(38%)
+        sepia(24%) saturate(835%) hue-rotate(96deg)
+        brightness(94%) contrast(88%);
+}
+
+#notificacion[data-tipo="error"] #icono-notificacion,
+#notificacion[data-tipo="error"] #cerrar-notificacion img {
+    filter: var(--filtro-icono-error);
+}
+
+:root[data-tema="oscuro"] #notificacion[data-tipo="exito"] #icono-notificacion,
+:root[data-tema="oscuro"] #notificacion[data-tipo="exito"] #cerrar-notificacion img {
+    filter: brightness(0) saturate(100%) invert(85%)
+        sepia(12%) saturate(655%) hue-rotate(83deg)
+        brightness(95%) contrast(92%);
+}
+
+:root[data-tema="oscuro"] #notificacion[data-tipo="error"] #icono-notificacion,
+:root[data-tema="oscuro"] #notificacion[data-tipo="error"] #cerrar-notificacion img {
+    filter: var(--filtro-icono-error);
+}
+
+/* En escritorio no existe la navegación inferior fija. */
+@media (min-width: 1024px) {
+
+    #notificacion {
+        bottom: var(--espacio-general);
+    }
+
+}
+
+
+/* 20. Contador de libros */
+
+.titulo-biblioteca {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+#contador-libros {
+    color: var(--color-auxiliar);
+    font-size: var(--tamano-secundario);
+    font-weight: var(--peso-regular);
+}
+
+/* Evitamos ocupar espacio antes de mostrar el contador. */
+#contador-libros:empty {
+    display: none;
+}
+
+
+/* 21. Desplazamiento táctil de la estantería */
+
+/* Permitimos el desplazamiento vertical y el zoom nativo
+   aunque p5.js establezca un estilo en el propio canvas. */
+#estanteria canvas {
+    touch-action: pan-y pinch-zoom !important;
+}
+
+
+/* 22. Portadas fotográficas */
+
+/* Las fotografías ocupan el marco sin deformarse ni recortarse.
+   Conservamos los tamaños de las portadas genéricas. */
+#portada-formulario,
+#ficha-portada {
+    position: relative;
+    overflow: hidden;
+}
+
+#portada-formulario #foto-portada-formulario,
+#ficha-portada #foto-portada-ficha {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: var(--color-superficie);
+    filter: none;
+}
+
+/* Centramos los controles debajo de la portada. */
+.acciones-portada {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+}
+
+
+
+#fotografiar-portada img {
+    filter: var(--filtro-icono-secundario);
+}
+
+:root[data-tema="oscuro"] #fotografiar-portada img {
+    filter: var(--filtro-icono-secundario);
+}
+
+/* La retirada de la portada es una acción secundaria. */
+#quitar-portada {
+    border: none;
+    background-color: transparent;
+    color: var(--color-error-borde);
+    font-weight: var(--peso-medio);
+}
+
+#quitar-portada img {
+    filter: var(--filtro-icono-error);
+}
+
+:root[data-tema="oscuro"] #quitar-portada {
+    color: var(--color-error-borde);
+}
+
+:root[data-tema="oscuro"] #quitar-portada img {
+    filter: var(--filtro-icono-error);
+}
+
+.acciones-portada button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* 23. Mis lecturas y seguimiento */
+#lecturas .titulo-biblioteca p, #lecturas-vacias, .datos-lectura p {
+    color: var(--color-auxiliar);
+    font-size: var(--tamano-secundario);
+}
+#categorias-lectura, #lista-lecturas {
+    display: grid;
+    gap: var(--espacio-pequeno);
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: var(--espacio-general);
+}
+#categorias-lectura { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.categoria-lectura {
+    flex-direction: column;
+    min-width: 0;
+    background: var(--color-superficie);
+    color: var(--color-texto);
+    border-color: var(--color-secundario);
+    border-radius: var(--radio-tarjeta);
+}
+.categoria-lectura[aria-pressed="true"] { background: var(--color-seleccion); border-color: var(--color-primario); }
+.categoria-lectura strong { font-size: var(--tamano-estadistica); color: var(--color-destacado); }
+.categoria-lectura img { filter: brightness(0); }
+:root[data-tema="oscuro"] .categoria-lectura img { filter: brightness(0) invert(1); }
+#titulo-lista-lecturas { margin: 24px 0 12px; }
+.tarjeta-lectura {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--espacio-pequeno);
+    padding: var(--espacio-general);
+    background: var(--color-superficie);
+    border-radius: var(--radio-tarjeta);
+}
+.portada-lectura {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 76px;
+    height: 110px;
+    padding: 6px;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    text-align: center;
+    font-family: var(--fuente-titulos);
+    font-size: 11px;
+    border-radius: var(--radio-campo);
+}
+.foto-lectura { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--color-superficie); }
+.datos-lectura { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 8px; overflow-wrap: anywhere; }
+.datos-lectura progress { width: 100%; height: var(--grosor-progreso); accent-color: var(--color-primario); }
+.datos-lectura button { align-self: flex-start; }
+#modal-seguimiento {
+    max-width: 480px;
+    background: var(--color-fondo);
+}
+#modal-seguimiento::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+#formulario-seguimiento { display: flex; flex-direction: column; gap: var(--espacio-general); margin-top: var(--espacio-general); }
+#cancelar-seguimiento { background: transparent; color: var(--color-iconos); }
+#error-seguimiento { color: var(--color-error-texto); font-size: var(--tamano-secundario); }
+:root[data-tema="oscuro"] #error-seguimiento { color: var(--color-error-texto); }
+@media (min-width: 600px) {
+    #categorias-lectura { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    #lista-lecturas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+    #lista-lecturas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+
+/* 24. Estadísticas básicas */
+
+.tarjeta-estadistica {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    padding: var(--espacio-general);
+    border: 1px solid var(--color-secundario);
+    border-radius: var(--radio-tarjeta);
+    background-color: var(--color-superficie);
+    text-align: center;
+}
+
+.cifra-estadistica {
+    color: var(--color-destacado);
+    font-size: var(--tamano-estadistica);
+    font-weight: var(--peso-semibold);
+    line-height: var(--interlineado-titulos);
+    overflow-wrap: anywhere;
+}
+
+.estadistica-total {
+    margin-bottom: 24px;
+    padding: 24px var(--espacio-general);
+    border-color: transparent;
+}
+
+.estadistica-total .cifra-estadistica {
+    font-size: 40px;
+}
+
+.estadisticas-estados {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espacio-pequeno);
+    margin: var(--espacio-pequeno) 0 var(--espacio-general);
+}
+
+.estadistica-favoritos {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--espacio-pequeno);
+    text-align: left;
+}
+
+.estadistica-favoritos img {
+    width: var(--tamano-icono);
+    height: var(--tamano-icono);
+    flex-shrink: 0;
+    filter: var(--filtro-icono-secundario);
+}
+
+:root[data-tema="oscuro"] .estadistica-favoritos img {
+    filter: var(--filtro-icono-secundario);
+}
+
+.estadistica-favoritos .cifra-estadistica {
+    margin-left: auto;
+}
+
+@media (min-width: 600px) {
+    .estadisticas-estados {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+
+/* 25. Filtros, ordenación y consulta del diario de lectura */
+
+.modal-consulta {
+    max-width: 480px;
+    background-color: var(--color-fondo);
+}
+
+
+.modal-consulta > h2,
+.modal-consulta > .campo-libro,
+.modal-consulta > p {
+    margin-bottom: var(--espacio-pequeno);
+}
+
+.filtro-favoritos {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--altura-control);
+}
+
+.filtro-favoritos input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-primario);
+}
+
+.modal-consulta .acciones-formulario {
+    margin-bottom: 0;
+}
+
+
+
+#filtrar-libros.activo {
+    background-color: var(--color-seleccion);
+    border-color: var(--color-primario);
+}
+
+.cerrar-consulta {
+    width: 100%;
+    margin-top: var(--espacio-general);
+}
+
+.libro-diario {
+    font-family: var(--fuente-titulos);
+    font-weight: var(--peso-medio);
+    overflow-wrap: anywhere;
+}
+
+.datos-nota {
+    font-size: var(--tamano-secundario);
+    color: var(--color-auxiliar);
+}
+
+#lista-notas {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#lista-notas li {
+    padding: var(--espacio-pequeno);
+    margin-top: var(--espacio-pequeno);
+    border: 1px solid var(--color-secundario);
+    border-radius: var(--radio-tarjeta);
+    background-color: var(--color-superficie);
+}
+
+#lista-notas .datos-nota {
+    margin-bottom: 8px;
+}
+
+.contenido-diario {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#valoracion-resena {
+    margin-bottom: 4px;
+}
+
+
+
+#paginacion button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}

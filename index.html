@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tinta y memoria</title>
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+  </head>
+
+  <body>
+    <div id="app">
+
+      <!-- Cabecera de la aplicación -->
+      <header id="cabecera">
+
+        <button id="inicio" type="button" aria-label="Volver a Mi biblioteca">
+          <picture>
+            <source
+              id="logo-horizontal"
+              media="(min-width: 1024px)"
+              srcset="/images/logo_horizontal.png"
+            >
+            <img
+              id="logo"
+              src="/images/logo.png"
+              alt="Tinta y memoria"
+            >
+          </picture>
+        </button>
+
+        <!-- Navegación principal -->
+        <nav id="navegacion" aria-label="Navegación principal">
+
+          <button
+            id="nav-biblioteca"
+            class="boton-navegacion activo"
+            type="button"
+            aria-current="page"
+          >
+            <img src="/icons/library.svg" alt="">
+            <span>Mi biblioteca</span>
+          </button>
+
+          <button
+            id="nav-lecturas"
+            class="boton-navegacion"
+            type="button"
+          >
+            <img src="/icons/notebook-pen.svg" alt="">
+            <span>Mis lecturas</span>
+          </button>
+
+          <button
+            id="nav-estadisticas"
+            class="boton-navegacion"
+            type="button"
+          >
+            <img src="/icons/chart-no-axes-column.svg" alt="">
+            <span>Estadísticas</span>
+          </button>
+
+          <button
+            id="nav-configuracion"
+            class="boton-navegacion"
+            type="button"
+          >
+            <img src="/icons/settings.svg" alt="">
+            <span>Configuración</span>
+          </button>
+
+        </nav>
+
+      </header>
+
+      <!-- Contenido principal-->
+      <main id="contenido">
+
+        <section id="biblioteca">
+
+          <div class="encabezado-pantalla">
+            <div class="titulo-biblioteca">
+              <h1>Mi biblioteca</h1>
+              <p id="contador-libros" aria-live="polite"></p>
+            </div>
+
+            <button id="anadir-libro" type="button">
+              <img src="/icons/plus.svg" alt="">
+              Añadir libro
+            </button>
+          </div>
+
+          <!-- Búsqueda, filtrado y ordenación -->
+          <div class="herramientas-biblioteca">
+
+            <div class="buscador">
+              <img src="/icons/search.svg" alt="">
+              <input
+                id="buscar-libro"
+                type="search"
+                placeholder="Título, autor o editorial"
+                aria-label="Buscar libros por título, autor o editorial"
+              >
+              <button id="limpiar-busqueda" type="button" aria-label="Limpiar búsqueda" hidden>
+                <img src="/icons/x.svg" alt="">
+              </button>
+            </div>
+
+            <button id="filtrar-libros" type="button" aria-haspopup="dialog" aria-controls="modal-filtros" aria-pressed="false">
+              <img src="/icons/funnel.svg" alt="">
+              Filtrar
+            </button>
+
+            <button id="ordenar-libros" type="button" aria-haspopup="dialog" aria-controls="modal-orden">
+              <img src="/icons/arrow-down-up.svg" alt="">
+              Ordenar
+            </button>
+
+          </div>
+
+          <!-- Referencias cromáticas de los lomos -->
+          <div class="referencias-biblioteca">
+            <div id="leyenda-estados" aria-label="Estados de lectura" role="group"></div>
+
+            <button id="abrir-generos" type="button" aria-haspopup="dialog" aria-controls="modal-generos">
+              <img src="/icons/palette.svg" alt="">
+              Géneros
+            </button>
+          </div>
+
+          <!-- Contenedor de la estantería generativa -->
+          <div id="estanteria"></div>
+
+          <!-- Mensaje cuando la búsqueda no encuentra coincidencias -->
+          <div id="busqueda-sin-resultados" hidden>
+            <h2>No se han encontrado libros</h2>
+            <p>Prueba con otra búsqueda o modifica los filtros.</p>
+          </div>
+
+          <!-- Biblioteca vacía -->
+          <div id="biblioteca-vacia">
+            <img src="/icons/book-open.svg" alt="">
+            <h2>Tu historia comienza aquí</h2>
+
+            <button id="anadir-primer-libro" type="button">
+              <img src="/icons/plus.svg" alt="">
+              Añadir mi primer libro
+            </button>
+          </div>
+
+          <!-- Paginación de la estantería -->
+          <div id="paginacion" hidden>
+
+            <button
+              id="pagina-anterior"
+              type="button"
+              aria-label="Página anterior"
+            >
+              <img src="/icons/chevron-left.svg" alt="">
+            </button>
+
+            <span id="indicador-pagina" aria-live="polite">1 / 1</span>
+
+            <button
+              id="pagina-siguiente"
+              type="button"
+              aria-label="Página siguiente"
+            >
+              <img src="/icons/chevron-right.svg" alt="">
+            </button>
+
+          </div>
+
+          <!-- Filtros combinables de la biblioteca -->
+          <dialog id="modal-filtros" class="modal-consulta" aria-labelledby="titulo-filtros">
+            <h2 id="titulo-filtros">Filtrar libros</h2>
+            <div class="campo-libro">
+              <label for="filtro-genero">Género literario</label>
+              <select id="filtro-genero"></select>
+            </div>
+            <div class="campo-libro">
+              <label for="filtro-estado">Estado de lectura</label>
+              <select id="filtro-estado"></select>
+            </div>
+            <label class="filtro-favoritos"><input id="filtro-favoritos" type="checkbox"> Solo favoritos</label>
+            <div class="acciones-formulario">
+              <button id="cancelar-filtros" class="boton-secundario-consulta" type="button">Cancelar</button>
+              <button id="limpiar-filtros" class="boton-secundario-consulta" type="button">Limpiar filtros</button>
+              <button id="aplicar-filtros" type="button">Aplicar</button>
+            </div>
+          </dialog>
+
+          <dialog id="modal-orden" class="modal-consulta" aria-labelledby="titulo-orden">
+            <h2 id="titulo-orden">Ordenar libros</h2>
+            <div class="campo-libro">
+              <label for="criterio-orden">Ordenar por</label>
+              <select id="criterio-orden">
+                <option value="titulo">Título</option>
+                <option value="autor">Autor</option>
+                <option value="genero">Género principal</option>
+                <option value="anio">Año de publicación</option>
+                <option value="incorporacion">Incorporación a la biblioteca</option>
+                <option value="paginas">Número de páginas</option>
+                <option value="valoracion">Valoración</option>
+              </select>
+            </div>
+            <div class="campo-libro">
+              <label for="sentido-orden">Sentido</label>
+              <select id="sentido-orden">
+                <option value="ascendente">Ascendente</option>
+                <option value="descendente">Descendente</option>
+              </select>
+            </div>
+            <div class="acciones-formulario">
+              <button id="cancelar-orden" class="boton-secundario-consulta" type="button">Cancelar</button>
+              <button id="aplicar-orden" type="button">Aplicar</button>
+            </div>
+          </dialog>
+
+          <!-- Ventana informativa de géneros literarios -->
+          <dialog id="modal-generos" aria-labelledby="titulo-generos" aria-describedby="descripcion-generos">
+            <div class="encabezado-modal">
+              <h2 id="titulo-generos">Géneros literarios</h2>
+              <button id="cerrar-generos-icono" type="button" aria-label="Cerrar géneros">
+                <img src="/icons/x.svg" alt="">
+              </button>
+            </div>
+
+            <p id="descripcion-generos">El color de cada lomo identifica el género principal del libro.</p>
+            <div id="lista-generos"></div>
+            <button id="cerrar-generos" type="button">Cerrar</button>
+          </dialog>
+
+        </section>
+
+        <!-- Ficha individual del libro -->
+        <section id="ficha-libro" hidden>
+          <div class="encabezado-pantalla">
+            <button id="volver-ficha" type="button" aria-label="Volver a Mi biblioteca"><img src="/icons/arrow-left.svg" alt=""></button>
+            <h1>Ficha del libro</h1>
+          </div>
+          <div class="presentacion-ficha">
+            <div id="ficha-portada" class="portada-generica">
+              <span id="ficha-portada-titulo"></span>
+              <img id="icono-portada-ficha" src="/icons/book-open.svg" alt="">
+              <span id="ficha-portada-autor"></span>
+              <img id="foto-portada-ficha" alt="Portada del libro" hidden>
+            </div>
+            <div class="identificacion-ficha">
+              <h2 id="ficha-titulo"></h2>
+              <p id="ficha-autor"></p>
+              <div class="valoracion-favorito">
+                <div id="ficha-valoracion" role="img" aria-label="Sin valorar">
+                  <img src="/icons/star.svg" alt="">
+                  <img src="/icons/star.svg" alt="">
+                  <img src="/icons/star.svg" alt="">
+                  <img src="/icons/star.svg" alt="">
+                  <img src="/icons/star.svg" alt="">
+                </div>
+                <span id="ficha-favorito" role="img" aria-label="No marcado como favorito"><img src="/icons/heart.svg" alt=""></span>
+              </div>
+              <div id="ficha-estado" class="etiqueta-estado">
+                <img id="ficha-estado-icono" src="/icons/bookmark.svg" alt="">
+                <span id="ficha-estado-texto"></span>
+              </div>
+              <p id="ficha-resumen-bibliografico"></p>
+            </div>
+          </div>
+          <!-- Información bibliográfica del libro -->
+          <div class="tarjeta-ficha">
+            <h2>Datos bibliográficos</h2>
+            <dl class="datos-ficha">
+              <div class="dato-ficha">
+                <dt>Editorial</dt>
+                <dd id="ficha-editorial"></dd>
+              </div>
+              <div class="dato-ficha">
+                <dt>Año de publicación</dt>
+                <dd id="ficha-anio"></dd>
+              </div>
+              <div class="dato-ficha">
+                <dt>Número de páginas</dt>
+                <dd id="ficha-paginas"></dd>
+              </div>
+              <div class="dato-ficha">
+                <dt>Formato</dt>
+                <dd id="ficha-formato"></dd>
+              </div>
+              <div class="dato-ficha">
+                <dt>Género principal</dt>
+                <dd id="ficha-genero"></dd>
+              </div>
+              <div class="dato-ficha">
+                <dt>Géneros adicionales</dt>
+                <dd id="ficha-generos-adicionales"></dd>
+              </div>
+            </dl>
+          </div>
+          <!-- Sinopsis del libro -->
+          <div class="seccion-sinopsis">
+            <h2>Sinopsis</h2>
+            <p id="ficha-sinopsis"></p>
+          </div>
+          <!-- Información sobre el progreso de lectura -->
+          <div class="tarjeta-ficha">
+            <h2>Mi lectura</h2>
+            <div class="encabezado-progreso">
+              <span>Progreso de lectura</span>
+              <span id="ficha-porcentaje">0 %</span>
+            </div>
+            <progress id="ficha-progreso" value="0" max="100" aria-label="Progreso de lectura"></progress>
+            <p id="ficha-paginas-leidas"></p>
+            <dl class="datos-ficha">
+              <div class="dato-ficha"><dt>Fecha de inicio</dt><dd id="ficha-fecha-inicio"></dd></div>
+              <div class="dato-ficha"><dt>Fecha de finalización</dt><dd id="ficha-fecha-fin"></dd></div>
+            </dl>
+          </div>
+          <!-- Acceso al diario de lectura -->
+          <div class="acciones-lectura">
+            <button id="seguimiento-libro" type="button"><img src="/icons/book-open.svg" alt=""> Seguimiento de lectura</button>
+            <div class="acciones-diario">
+              <button id="notas-libro" type="button" aria-haspopup="dialog" aria-controls="modal-notas"><img src="/icons/notebook-pen.svg" alt=""><span id="texto-notas-libro">Notas (0)</span></button>
+              <button id="resena-libro" type="button" aria-haspopup="dialog" aria-controls="modal-resena"><img src="/icons/message-square-text.svg" alt=""> Reseña</button>
+            </div>
+          </div>
+          <dialog id="modal-notas" class="modal-consulta" aria-labelledby="titulo-notas">
+            <h2 id="titulo-notas">Notas de lectura</h2>
+            <p id="titulo-libro-notas" class="libro-diario"></p>
+            <p id="contador-notas" class="datos-nota"></p>
+            <p id="sin-notas" hidden>Sin notas registradas.</p>
+            <ul id="lista-notas"></ul>
+            <button id="cerrar-notas" class="cerrar-consulta" type="button">Cerrar</button>
+          </dialog>
+
+          <dialog id="modal-resena" class="modal-consulta" aria-labelledby="titulo-resena">
+            <h2 id="titulo-resena">Reseña</h2>
+            <p id="titulo-libro-resena" class="libro-diario"></p>
+            <div id="valoracion-resena" role="img" aria-label="Sin valorar">
+              <img src="/icons/star.svg" alt="">
+              <img src="/icons/star.svg" alt="">
+              <img src="/icons/star.svg" alt="">
+              <img src="/icons/star.svg" alt="">
+              <img src="/icons/star.svg" alt="">
+            </div>
+            <p id="texto-valoracion-resena" class="datos-nota"></p>
+            <p id="contenido-resena" class="contenido-diario"></p>
+            <button id="cerrar-resena" class="cerrar-consulta" type="button">Cerrar</button>
+          </dialog>
+          <dialog id="modal-seguimiento" aria-labelledby="titulo-seguimiento">
+            <h2 id="titulo-seguimiento">Seguimiento de lectura</h2>
+            <form id="formulario-seguimiento" novalidate>
+              <div class="campo-libro">
+                <label for="estado-seguimiento">Estado de lectura</label>
+                <select id="estado-seguimiento"></select>
+              </div>
+              <div class="campo-libro">
+                <label id="etiqueta-avance" for="avance-seguimiento">Páginas leídas</label>
+                <input id="avance-seguimiento" type="number" min="0" step="1" required>
+              </div>
+              <p id="error-seguimiento" role="alert" hidden></p>
+              <div class="acciones-formulario">
+                <button id="cancelar-seguimiento" type="button">Cancelar</button>
+                <button id="guardar-seguimiento" type="submit">Guardar cambios</button>
+              </div>
+            </form>
+          </dialog>
+          <!-- Acciones de edición y eliminación -->
+          <div class="acciones-ficha">
+            <button id="editar-libro" type="button"><img src="/icons/pencil.svg" alt=""> Editar libro</button>
+            <button id="eliminar-libro" type="button" aria-haspopup="dialog" aria-controls="modal-eliminar-libro"><img src="/icons/trash.svg" alt=""> Eliminar libro</button>
+          </div>
+          <!-- Confirmación de eliminación del libro -->
+          <dialog id="modal-eliminar-libro" aria-labelledby="titulo-eliminar-libro" aria-describedby="descripcion-eliminar-libro consecuencias-eliminar-libro aviso-eliminar-libro">
+            <div class="encabezado-modal">
+              <div class="titulo-modal-eliminar">
+                <img src="/icons/triangle-exclamation-point.svg" alt="">
+                <h2 id="titulo-eliminar-libro">Eliminar libro</h2>
+              </div>
+              <button id="cerrar-eliminar-icono" type="button" aria-label="Cerrar confirmación de eliminación"><img src="/icons/x.svg" alt=""></button>
+            </div>
+            <p id="descripcion-eliminar-libro">¿Quieres eliminar <strong id="nombre-libro-eliminar"></strong> de tu biblioteca?</p>
+            <p id="consecuencias-eliminar-libro">Se eliminarán también su historial de lectura, sus notas y su reseña.</p>
+            <p id="aviso-eliminar-libro">Esta acción no se puede deshacer.</p>
+            <p id="error-eliminar-libro" role="alert" hidden></p>
+            <div class="acciones-modal-eliminar">
+              <button id="cancelar-eliminar-libro" type="button" autofocus>Cancelar</button>
+              <button id="confirmar-eliminar-libro" type="button"><img src="/icons/trash.svg" alt=""><span id="texto-confirmar-eliminar">Eliminar</span></button>
+            </div>
+          </dialog>
+        </section>
+
+        <!-- Formulario de creación y edición de libros -->
+        <section id="formulario-libro" hidden>
+
+          <div class="encabezado-pantalla">
+            <button id="volver-formulario" type="button" aria-label="Volver">
+              <img src="/icons/arrow-left.svg" alt="">
+            </button>
+            <h1 id="titulo-formulario">Añadir libro</h1>
+          </div>
+
+          <form id="datos-libro" novalidate>
+
+            <!-- Portada del libro y favorito -->
+            <div class="presentacion-libro">
+              <div id="portada-formulario" class="portada-generica">
+                <img id="icono-portada-formulario" src="/icons/book-open.svg" alt="">
+                <span id="texto-portada-formulario">Sin portada</span>
+                <img id="foto-portada-formulario" alt="Vista previa de la portada" hidden>
+              </div>
+
+              <!-- Controles de captura y retirada de la portada -->
+              <div class="acciones-portada">
+                <button id="fotografiar-portada" type="button">
+                  <img src="/icons/camera.svg" alt="">
+                  <span id="texto-fotografiar-portada">Fotografiar portada</span>
+                </button>
+                <button id="quitar-portada" type="button" hidden>
+                  <img src="/icons/trash.svg" alt="">
+                  Quitar portada
+                </button>
+              </div>
+
+              <button id="favorito-formulario" type="button" aria-pressed="false">
+                <img src="/icons/heart.svg" alt="">
+                Favorito
+              </button>
+            </div>
+
+            <h2>Datos bibliográficos</h2>
+
+            <div class="campos-libro">
+              <div class="campo-libro campo-completo">
+                <label for="libro-titulo">Título *</label>
+                <input id="libro-titulo" name="titulo" type="text" required>
+              </div>
+
+              <div class="campo-libro campo-completo">
+                <label for="libro-autor">Autor *</label>
+                <input id="libro-autor" name="autor" type="text" required>
+              </div>
+
+              <div class="campo-libro campo-completo">
+                <label for="libro-editorial">Editorial</label>
+                <input id="libro-editorial" name="editorial" type="text">
+              </div>
+
+              <div class="campo-libro">
+                <label for="libro-anio">Año de publicación</label>
+                <input id="libro-anio" name="anioPublicacion" type="number" min="1" step="1">
+              </div>
+
+              <div class="campo-libro">
+                <label for="libro-paginas">Número de páginas</label>
+                <input id="libro-paginas" name="paginas" type="number" min="1" step="1">
+              </div>
+
+              <div class="campo-libro campo-completo">
+                <label for="libro-formato">Formato</label>
+                <select id="libro-formato" name="formato">
+                  <option value="">Seleccionar formato</option>
+                </select>
+              </div>
+
+              <div class="campo-libro campo-completo">
+                <label for="libro-genero">Género principal *</label>
+                <select id="libro-genero" name="generoPrincipal" required>
+                  <option value="">Seleccionar género</option>
+                </select>
+              </div>
+
+              <fieldset class="campo-libro campo-completo" id="campo-generos-adicionales">
+                <legend>Géneros adicionales</legend>
+                <details id="selector-generos-adicionales">
+                  <summary>Seleccionar géneros</summary>
+                  <div id="libro-generos-adicionales"></div>
+                </details>
+              </fieldset>
+
+              <div class="campo-libro campo-completo">
+                <label for="libro-sinopsis">Sinopsis</label>
+                <textarea id="libro-sinopsis" name="sinopsis" rows="5"></textarea>
+              </div>
+            </div>
+
+            <p class="aviso-obligatorios">* Campos obligatorios</p>
+            <p id="error-formulario" role="alert" hidden></p>
+
+            <div class="acciones-formulario">
+              <button id="cancelar-formulario" type="button">Cancelar</button>
+              <button id="guardar-libro" type="submit">
+                <img src="/icons/save.svg" alt="">
+                <span id="texto-guardar-libro">Guardar libro</span>
+              </button>
+            </div>
+
+          </form>
+
+          <!-- Confirmación de cambios sin guardar -->
+          <dialog id="modal-cambios-sin-guardar" aria-labelledby="titulo-cambios-sin-guardar" aria-describedby="descripcion-cambios-sin-guardar aviso-cambios-sin-guardar pregunta-cambios-sin-guardar">
+            <div class="encabezado-modal">
+              <div class="titulo-modal-cambios">
+                <img src="/icons/triangle-exclamation-point.svg" alt="">
+                <h2 id="titulo-cambios-sin-guardar">Cambios sin guardar</h2>
+              </div>
+              <button id="cerrar-cambios-icono" type="button" aria-label="Cerrar aviso y seguir editando"><img src="/icons/x.svg" alt=""></button>
+            </div>
+            <p id="descripcion-cambios-sin-guardar">Has realizado cambios que todavía no se han guardado.</p>
+            <p id="aviso-cambios-sin-guardar">Si abandonas el formulario, perderás la información modificada.</p>
+            <p id="pregunta-cambios-sin-guardar">¿Quieres descartar los cambios?</p>
+            <div class="acciones-modal-cambios">
+              <button id="descartar-cambios" type="button">Descartar cambios</button>
+              <button id="seguir-editando" type="button" autofocus>Seguir editando</button>
+            </div>
+          </dialog>
+
+
+        </section>
+
+        <!-- Pantalla de lecturas -->
+        <section id="lecturas" hidden>
+          <div class="encabezado-pantalla">
+            <div class="titulo-biblioteca">
+              <h1>Mis lecturas</h1>
+              <p>Tu espacio personal de lectura</p>
+            </div>
+          </div>
+          <div id="categorias-lectura" role="group" aria-label="Categorías de lectura"></div>
+          <h2 id="titulo-lista-lecturas">Lecturas en curso</h2>
+          <div id="lista-lecturas"></div>
+          <p id="lecturas-vacias" hidden>No hay libros en esta categoría.</p>
+        </section>
+
+        <!-- Pantalla de estadísticas -->
+        <section id="estadisticas" hidden>
+          <div class="encabezado-pantalla">
+            <h1>Estadísticas</h1>
+          </div>
+
+          <div class="tarjeta-estadistica estadistica-total">
+            <strong id="estadistica-total" class="cifra-estadistica">0</strong>
+            <p>Libros en mi biblioteca</p>
+          </div>
+
+          <h2 id="titulo-estados-estadisticas">Estados de lectura</h2>
+          <div class="estadisticas-estados" role="group" aria-labelledby="titulo-estados-estadisticas">
+            <div class="tarjeta-estadistica" data-estado="Pendiente">
+              <strong id="estadistica-pendientes" class="cifra-estadistica">0</strong>
+              <p>Pendientes</p>
+            </div>
+
+            <div class="tarjeta-estadistica" data-estado="Leyendo">
+              <strong id="estadistica-leyendo" class="cifra-estadistica">0</strong>
+              <p>Leyendo</p>
+            </div>
+
+            <div class="tarjeta-estadistica" data-estado="Terminado">
+              <strong id="estadistica-terminados" class="cifra-estadistica">0</strong>
+              <p>Terminados</p>
+            </div>
+
+            <div class="tarjeta-estadistica" data-estado="Abandonado">
+              <strong id="estadistica-abandonados" class="cifra-estadistica">0</strong>
+              <p>Abandonados</p>
+            </div>
+          </div>
+
+          <div class="tarjeta-estadistica estadistica-favoritos">
+            <img src="/icons/heart.svg" alt="">
+            <p>Libros favoritos</p>
+            <strong id="estadistica-favoritos" class="cifra-estadistica">0</strong>
+          </div>
+        </section>
+
+        <!-- Pantalla de configuración -->
+        <section id="configuracion" hidden>
+
+          <div class="encabezado-pantalla">
+            <h1>Configuración</h1>
+          </div>
+
+          <!-- Selector de apariencia -->
+          <div class="tarjeta-configuracion">
+
+            <div class="titulo-configuracion">
+              <img src="/icons/palette.svg" alt="">
+              <h2>Apariencia</h2>
+            </div>
+
+            <p>Tema de la aplicación</p>
+
+            <div
+              class="opciones-tema"
+              role="group"
+              aria-label="Tema de la aplicación"
+            >
+
+              <button
+                id="tema-claro"
+                class="boton-tema activo"
+                type="button"
+                aria-pressed="true"
+              >
+                <img src="/icons/sun.svg" alt="">
+                <span>Modo claro</span>
+                <img
+                  class="indicador-tema"
+                  src="/icons/circle-check.svg"
+                  alt=""
+                >
+              </button>
+
+              <button
+                id="tema-oscuro"
+                class="boton-tema"
+                type="button"
+                aria-pressed="false"
+              >
+                <img src="/icons/moon.svg" alt="">
+                <span>Modo oscuro</span>
+                <img
+                  class="indicador-tema"
+                  src="/icons/circle-check.svg"
+                  alt=""
+                  hidden
+                >
+              </button>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </main>
+
+      <!-- Pie de página -->
+      <footer id="pie">
+
+        <div class="fila-pie">
+
+          <img
+            id="logo-pie"
+            src="/images/logo_horizontal.png"
+            alt="Tinta y memoria"
+          >
+
+          <nav id="navegacion-pie" aria-label="Navegación del pie de página">
+
+            <button id="pie-biblioteca" type="button">
+              Mi biblioteca
+            </button>
+
+            <button id="pie-lecturas" type="button">
+              Mis lecturas
+            </button>
+
+            <button id="pie-estadisticas" type="button">
+              Estadísticas
+            </button>
+
+            <button id="pie-configuracion" type="button">
+              Configuración
+            </button>
+
+          </nav>
+
+          <!-- Iconos decorativos de redes sociales -->
+          <div id="redes-sociales" aria-hidden="true">
+            <img src="/icons/instagram.svg" alt="">
+            <img src="/icons/x-social.svg" alt="">
+            <img src="/icons/youtube.svg" alt="">
+            <img src="/icons/tiktok.svg" alt="">
+          </div>
+
+        </div>
+
+        <p id="derechos-autor">
+          &copy; 2026 Tinta y memoria
+        </p>
+
+      </footer>
+
+      <!-- Notificaciones generales de la aplicación -->
+      <div id="notificacion" data-tipo="exito" hidden>
+        <img id="icono-notificacion" src="/icons/circle-check.svg" alt="">
+        <p id="mensaje-notificacion" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button id="cerrar-notificacion" type="button" aria-label="Cerrar notificación">
+          <img src="/icons/x.svg" alt="">
+        </button>
+      </div>
+
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -96,4 +96,3 @@ Los cambios se conservan entre sesiones mediante el almacenamiento local de Capa
 
 El ZIP contiene el código fuente del proyecto, las carpetas `src`, `public` y `android`, los recursos gráficos, tipográficos y sus licencias correspondientes, así como los archivos de configuración y este documento. No incluye las dependencias instaladas ni los archivos compilados; estos se generan siguiendo las instrucciones anteriores.
 
-
