@@ -63,11 +63,11 @@ function mostrarNotificacion(mensaje, tipo = 'exito') {
     notificacion.setAttribute('data-tipo', tipo);
 
     if (tipo === 'error') {
-        iconoNotificacion.src = '/icons/circle-exclamation-point.svg';
+        iconoNotificacion.src = import.meta.env.BASE_URL + 'icons/circle-exclamation-point.svg';
         mensajeNotificacion.setAttribute('role', 'alert');
         mensajeNotificacion.setAttribute('aria-live', 'assertive');
     } else {
-        iconoNotificacion.src = '/icons/circle-check.svg';
+        iconoNotificacion.src = import.meta.env.BASE_URL + 'icons/circle-check.svg';
         mensajeNotificacion.setAttribute('role', 'status');
         mensajeNotificacion.setAttribute('aria-live', 'polite');
     }
@@ -335,9 +335,9 @@ function cambiarTema(temaSeleccionado) {
     preferencias.tema = temaSeleccionado;
     document.documentElement.setAttribute('data-tema', temaSeleccionado);
     if (temaSeleccionado === 'oscuro') {
-        logo.src = '/images/modo_oscuro.png';
-        logoHorizontal.srcset = '/images/modo_oscuro_horizontal.png';
-        logoPie.src = '/images/modo_oscuro_horizontal.png';
+        logo.src = import.meta.env.BASE_URL + 'images/modo_oscuro.png';
+        logoHorizontal.srcset = import.meta.env.BASE_URL + 'images/modo_oscuro_horizontal.png';
+        logoPie.src = import.meta.env.BASE_URL + 'images/modo_oscuro_horizontal.png';
         botonOscuro.classList.add('activo');
         botonClaro.classList.remove('activo');
         botonOscuro.setAttribute('aria-pressed', 'true');
@@ -345,9 +345,9 @@ function cambiarTema(temaSeleccionado) {
         indicadorOscuro.hidden = false;
         indicadorClaro.hidden = true;
     } else {
-        logo.src = '/images/logo.png';
-        logoHorizontal.srcset = '/images/logo_horizontal.png';
-        logoPie.src = '/images/logo_horizontal.png';
+        logo.src = import.meta.env.BASE_URL + 'images/logo.png';
+        logoHorizontal.srcset = import.meta.env.BASE_URL + 'images/logo_horizontal.png';
+        logoPie.src = import.meta.env.BASE_URL + 'images/logo_horizontal.png';
         botonClaro.classList.add('activo');
         botonOscuro.classList.remove('activo');
         botonClaro.setAttribute('aria-pressed', 'true');
@@ -542,7 +542,7 @@ function mostrarValoracionFicha(libro) {
             estrellas[i].src = estrellaRellena;
             estrellas[i].classList.add('activa');
         } else {
-            estrellas[i].src = '/icons/star.svg';
+            estrellas[i].src = import.meta.env.BASE_URL + 'icons/star.svg';
             estrellas[i].classList.remove('activa');
         }
     }
@@ -605,7 +605,7 @@ document.getElementById('resena-libro').addEventListener('click', function() {
     let grupoEstrellas = document.getElementById('valoracion-resena');
     let estrellas = grupoEstrellas.querySelectorAll('img');
     for (let i = 0; i < estrellas.length; i++) {
-        estrellas[i].src = i < valoracion ? estrellaRellena : '/icons/star.svg';
+        estrellas[i].src = i < valoracion ? estrellaRellena : import.meta.env.BASE_URL + 'icons/star.svg';
         estrellas[i].classList.toggle('activa', i < valoracion);
     }
     let mensajeValoracion = valoracion > 0 ? valoracion + ' de 5 estrellas' : 'Sin valorar';
@@ -628,7 +628,7 @@ function mostrarFavoritoFicha(libro) {
         fichaFavorito.classList.add('activo');
         fichaFavorito.setAttribute('aria-label', 'Libro favorito');
     } else {
-        iconoFavorito.src = '/icons/heart.svg';
+        iconoFavorito.src = import.meta.env.BASE_URL + 'icons/heart.svg';
         fichaFavorito.classList.remove('activo');
         fichaFavorito.setAttribute('aria-label', 'No marcado como favorito');
     }
@@ -640,7 +640,7 @@ function mostrarEstadoFicha(libro) {
     }
     fichaEstado.setAttribute('data-estado', estado.nombre);
     fichaEstadoTexto.textContent = estado.nombre;
-    fichaEstadoIcono.src = '/icons/' + estado.icono;
+    fichaEstadoIcono.src = import.meta.env.BASE_URL + 'icons/' + estado.icono;
     fichaProgreso.style.setProperty('--color-progreso', estado.color);
 }
 function mostrarProgresoFicha(libro) {
@@ -1084,7 +1084,7 @@ function establecerFavoritoFormulario(esFavorito) {
         iconoFavorito.src = corazonRelleno;
     } else {
         botonFavorito.setAttribute('aria-pressed', 'false');
-        iconoFavorito.src = '/icons/heart.svg';
+        iconoFavorito.src = import.meta.env.BASE_URL + 'icons/heart.svg';
     }
 }
 botonFavorito.addEventListener('click', function() {
@@ -1642,7 +1642,7 @@ function actualizarLecturas() {
         boton.setAttribute('aria-pressed', String(categoria === categoriaLectura));
         let estado = buscarEstado(categoria);
         let icono = document.createElement('img');
-        icono.src = '/icons/' + (estado ? estado.icono : 'heart.svg');
+        icono.src = import.meta.env.BASE_URL + 'icons/' + (estado ? estado.icono : 'heart.svg');
         icono.alt = '';
         let cifra = document.createElement('strong');
         cifra.textContent = recuento[categoria];
